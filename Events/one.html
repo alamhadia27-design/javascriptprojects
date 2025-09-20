@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html Events</title>
+</head>
+<body style="background-color: #414141; color: aliceblue;">
+    <h2>Amazing Images</h2>
+    <div>
+        <ul id="images">
+            <li><img width='200px' id="photoshop" src="image/1.jpg" alt="photoshop"></li>
+            <li><img width='200px' id="bag" src="image/bag.png" alt=""></li>
+            <li><img width='200px' id="book" src="image/book.png" alt=""></li>
+            <li><img width='200px' id="credit" src="image/credit.png" alt=""></li>
+            <li><img width='200px' id="market" src="image/market.png" alt=""></li>
+            <li><img width='200px' id="medal" src="image/medal.jpg" alt=""></li>
+            <li><a style="color: aliceblue;" href="https://www.google.com/" id="google">Google</a></li>
+        </ul>
+    </div>
+</body>
+<script>
+    // document.getElementById('credit').onclick = function(){
+    //     alert("credit clicked")
+    // }
+    // another methid attachEvent() it was use for running your application on internetexplorer
+    // types, timestamp , defaultPrevented
+    //  target, toElement , srcElement
+   
+   
+    // document.getElementById('credit').addEventListener("click", function (e){
+    //     console.log(e);
+    // }, false)
+
+    
+    // document.getElementById('images').addEventListener('click', function (e){
+    //    console.log('click inside the ul');
+    //  })
+
+     
+    //  document.getElementById('credit').addEventListener('click', function (e){
+    //    console.log('credit clicked');
+    //    e.stopPropagation()
+    //  })
+
+    //  document.getElementById('google').addEventListener('click', function(e){
+    //     console.log('google clicked');
+    //     e.stopPropagation()
+    //     e.preventDefault()
+        
+    //  })
+
+    document.querySelector('#images').addEventListener('click', function(e){
+        console.log(e.target.tagName);
+
+        if (e.target.tagName ===' IMG') {
+            console.log(e.target.id);
+            
+            let removeIt=  e.target.parentNode
+            removeIt.remove()
+        }
+
+
+
+        
+        
+    }, false)
+    // removeIt.parentNode.removeChild(removeIt)
+</script>
+</html>
